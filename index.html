@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }    
+         body {
+            background: rgb(250, 244, 244);
+            color: black;
+         }
+         nav {
+            background: white;
+            padding: 15px 5%;
+            display: flex;
+            align-items: center;
+             justify-content: space-between;
+             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+             position: sticky;
+             top: 0;
+             z-index: 10;
+             margin-bottom: 30px;
+
+         }
+         .logo{
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+         }
+         .logo-initiales{
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(rgb(49, 49, 196 )) ;
+            color: white;
+            font-weight: 700;
+            font-size: 14px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+         }
+         .logo-nom{
+            font-size: 14px;
+            font-weight: 600;
+            color: rgb(28, 40, 97);
+         }
+         .logo-sous{
+            font-size: 14px;
+            color: gray;
+         }
+         nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+
+         }
+         nav a {
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            color: gray;
+         }
+         nav ul a :hover{
+            color: blue;
+         }
+         #acceuil{
+            padding: 15px 5%;
+         }
+         .hero-boite{
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+         }
+         .hero-texte{
+           flex: 1;
+            
+         }
+         .badge{
+            display: inline-block;
+            background: rgb(167, 167, 187);
+            color: blue;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+         }
+         .hero-titre{
+            font-size: 38px;
+            font-weight: 700;
+            color: rgb(37, 37, 78);
+            margin-bottom: 16px;
+         }
+         .hero-desc{
+            font-size: 14px;
+            color: gray;
+            line-height: 1.7;
+            margin-bottom: 24px;
+
+         }
+         .hero-bouton{
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+         }
+         .btn-bleu {
+            background: #3b5dd4;
+            color: white;
+            padding: 11px 22px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+         }
+         .btn-bleu:hover {
+            background: blue;
+         }
+         .btn-gris {
+            background: transparent;
+            color: #1e2d5a;
+            padding: 11px 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 2px solid #e5e7eb;
+         }
+         .btn-gris:hover {
+            border-color: #3b5dd4;
+            color: #3b5dd4;
+         }
+         .hero-stats{
+            display: flex;
+            gap: 30px;
+         }
+         .stats-chiffre{
+            font-size: 22px;
+            font-weight: 600;
+            color: #3b5dd4;
+         }
+         .stats-texte{
+            font-size: 12px;
+            color:  #6f7680;
+         }
+         .hero-image{
+            width: 280px;
+            height: 300px;
+            border-radius: 16px;
+            object-fit: cover;
+            object-position: top;
+         }
+         /* section */
+         section {
+            padding: 20px 5% 50px;
+         }
+         .titre-section {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 600;
+            color: #1e2d5a;
+            margin-bottom: 30px;
+
+         }
+         /* a propos */
+         .grille-apropos{
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+
+         }
+         .carte-apropos{
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+         }
+         .carte-apropos h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #3b5dd4;
+            margin-bottom: 10px;
+
+         }
+         .carte-apropos p {
+            font-size: 13px;
+            color: #6b7280;
+            line-height: 1.7
+         }
+         /* projets */
+         .grille-projets {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+            transform: translateY(-8px);
+         }
+         .carte-projet {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow:  0 4px 16px rgba(0, 0, 0, 0.05);
+
+         }
+         .projet-titre {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1e2d5a;
+            margin-bottom: 8px;
+         }
+         .projet-image {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            display: block;
+         }
+         .projet-corps {
+            padding: 18px 20px 22px;
+        }
+         .projet-desc {
+            font-size: 12px;
+            color: #6b7280;
+            line-height: 1.6;
+        }
+        /* profil */
+        .grille-profil{
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr ;
+            gap: 18px;
+        }
+        .carte-profil {
+            background: white;
+            border-radius: 16px;
+            padding: 26px 20px;
+            text-align: center;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+            transform: translateY(-8px);
+            
+        }
+
+        .profil-chiffre {
+            font-size: 34px;
+            font-weight: 700;
+            color: #3b5dd4;
+        }
+
+        .profil-texte {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 8px;
+        }
+        .contact-boite{
+            background :#1e2d5a ;
+            border-radius : 20px ;
+            padding : 55px 40px;
+            text-align: center;
+            color: white; 
+        }
+        .contact-boite h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 16px;
+
+        }
+        .contact-boite p {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.65);
+            max-width: 480px;
+            margin: 0 auto 28px;
+            line-height: 1.7;
+        }
+        .contact-bouton {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+        .btn-blanc {
+            background: white;
+            color: #1e2d5a;
+            padding: 11px 22px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            
+        }
+        .btn-blanc :hover {
+            opacity: 0.9;
+        }
+         .btn-contour-blanc {
+            background: transparent;
+            color: white;
+            padding: 11px 22px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .btn-contour-blanc:hover {
+            border-color: white;
+        }
+        footer {
+            text-align: center;
+            font-size: 13px;
+            color: #6b7280;
+            padding: 20px 0 30px ;
+        }
+        /* tablette */
+          @media (max-width: 900px) {
+            .grille-apropos {
+                grid-template-columns: 1fr;
+            }
+            .grille-projets {
+                grid-template-columns: 1fr 1fr;
+            }
+             .grille-profil {
+                grid-template-columns: 1fr 1fr;
+            }
+    }
+
+    /* mobile */
+    @media (max-width: 600px) {
+        .hero-boite {
+            flex-direction: column;
+            text-align: center;
+        }
+        .hero-image {
+            width: 100%;
+            height: auto;
+        }
+        .grille-projets {
+            grid-template-columns: 1fr;
+        }
+         .grille-profil {
+            grid-template-columns: 1fr;
+        }
+      
+    }
+
+    </style>
+</head>
+<body>
+    <!-- navidatovn -->
+     <nav>
+        <div class="logo">
+            <div class="logo-initiales">MLG</div>
+            <div>
+                <div class="logo-nom">Mamadou Lamine Gueye</div>
+                <div class="logo-sous">Portfolio étudiant / Personnel </div>
+            </div>
+        </div>
+        <ul>
+            <li><a href="#acceuil">Acceuil</a></li>
+            <li><a href="#apropos">A propos</a></li>
+            <li><a href="#projets">Projets</a></li>
+            <li><a href="#profil">Profil</a></li>
+            <li><a href="#contacts">Contacts</a></li>
+
+        </ul>
+     </nav>
+     <!-- hero -->
+      <section id="acceuil">
+        <div class="hero-boite">
+            <div class="hero-texte">
+                <div class="badge">✦ Portfolio Moderne & évolutif</div>
+                <h1 class="hero-titre">Construire mon parcours avec passion,créativité et ambition</h1>
+                <p class="hero-desc">
+                    Bonjour je suis Mamadou Lamine Gueye,étudiant passioné par le numérique.
+                    L'apprentissage et la création d'interfaces modernes? Je développe progressivement 
+                    mon univers académique et personnel
+                    à travers des projets concrets,simples et soignés.  
+                </p>
+                <div class="hero-bouton">
+                    <a href="#projets" class="btn-bleu">Vois mes projets</a>
+                    <a href="#contacts" class="btn-gris">Me contacter</a>
+                </div>
+                <div class="hero-stats">
+                    <div>
+                        <div class="stats-chiffre">5+</div>
+                        <div class="stats-texte">Projets réalisés</div>
+                    </div>
+                    <div>
+                        <div class="stats-chiffre">100%</div>
+                        <div class="stats-texte">Motivation & Progression </div>
+                    </div>
+                    <div>
+                        <div class="stats-chiffre">UI</div>
+                        <div class="stats-texte">Design & web moderne </div>
+                    </div>
+                
+               </div>
+        </div>
+            <img class="hero-image" src="ChatGPT Image 25 avr. 2026, 00_14_02.png" alt="">
+
+
+      </section>
+      <!-- a propos -->
+       <section id="apropos">
+        <h2 class="titre-section">A propos de moi</h2>
+        <div class="grille-apropos">
+
+            <div class="carte-apropos">
+                <h3>Mon parcours</h3>
+                <p>Je suis un étudiant curieux et motivé avec un fort interet poutr les outils numérique,
+                    le web et la communication visuelle.J'aime apprendre en pratiquant et améliorer progressivement
+                    mes compétences.
+                </p>
+            </div>
+            <div class="carte-apropos">
+                <h3>Mes objectifs</h3>
+                <p>Mon objectif est de développer un profil solide, capable de relier connaissances académiques,
+                créativité personnelle et compétences techniques. Je souhaite bâtir un portfolio clair, sérieux et
+                évolutif</p>
+            </div>
+            <div class="carte-apropos">
+                <h3>Mes qualités</h3>
+                <p>Je suis organisé, persévérant, attentif aux détails et toujours prêt à apprendre. J'aime les
+                interfaces bien structurées, les contenus lisibles et les réalisations simples mais soignées.</p>
+            </div>
+            <div class="carte-apropos">
+                <h3>Ce que je cherche</h3>
+                <p>Je recherche des opportunités d'apprentissage, des collaborations académiques et des expériences qui
+                me permettront de progresser dans le développement web, le design et la valorisation de projets
+                personnels.</p>
+            </div>
+        </div>
+       </section>
+       <!-- Projets -->
+        <section id="projets">
+            <h2 class="titre-section">Mes projets</h2>
+            <div class="grille-projets">
+
+                <!-- Mini site vitrine -->
+                <div class="carte-projet">
+                    <img class="projet-image" src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600&q=80"
+                        alt="Mini site vitrine" />
+                    <div class="projet-corps">
+                        <div class="projet-titre">Mini site vitrine</div>
+                        <p class="projet-desc">Réalisation d'un site simple, responsive et élégant pour présenter une
+                            activité, un service ou une identité personnelle.</p>
+                    </div>
+                </div>
+                <!-- interface web  -->
+                 <div class="carte-projet">
+                    <img class="projet-image" src="yeiferr-computer-4795762_1920.jpg" alt="Interface web">
+                    <div class="projet-corps">
+                        <div class="projet-titre">Iterface Web</div>
+                        <p class="projet-desc">Conception d'une interface claire avec sections bien organisées, navigation
+                        intuitive et design moderne.</p>
+                    </div>
+                 </div>
+                 <!-- projet java -->
+                  <div class="carte-projet">
+                    <img class="projet-image" src="arnold-francisca-f77Bh3inUpE-unsplash.jpg" alt="Projet Java script">
+                    <div class="projet-corps">
+                        <div class="projet-titre">Projet Java </div>
+                        <p class="projet-desc">Mise en pratique de la logique interactive, de la manipulation du DOM et de
+                        fonctionnalités dynamiques utiles.</p>
+                    </div>
+                  </div>
+                  <!-- Travail en groupe -->
+                   <div class="carte-projet">
+                    <img class="projet-image" src="pexels-code-1839877_1920.jpg" alt="Travail en groupe">
+                    <div class="projet-corps">
+                        <div class="projet-titre">Travail en groupe</div>
+                        <p class="projet-desc">Participation à des exercices collaboratifs pour améliorer l'organisation, la
+                        communication et le rendu final.</p>
+                    </div>
+                   </div>
+                   <!-- presentation academique  -->
+                    <div class="carte-projet">
+                        <img class="projet-image" src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=600&q=80"
+                            alt="Présentation académique" />
+                        <div class="projet-corps">
+                            <div class="projet-titre">Présentation académique</div>
+                            <p class="projet-desc">Création de supports visuels structurés pour exposer un sujet de façon
+                                claire, cohérente et professionnelle.</p>
+                        </div>
+                    </div>
+                    <!-- 6. Apprentissage continu -->  
+                    <div class="carte-projet">
+                        <img class="projet-image" src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=600&q=80"
+                            alt="Apprentissage continu" />
+                        <div class="projet-corps">
+                            <div class="projet-titre">Apprentissage continu</div>
+                            <p class="projet-desc">Exploration régulière de nouvelles méthodes, outils et bonnes pratiques pour
+                                améliorer mes réalisations.</p>
+                        </div>
+                    </div>
+
+            </div>
+        </section>
+        <!-- profil -->
+         <section id="profil">
+            <h2 class="titre-section ">Mon profil</h2>
+            <div class="grille-profil">
+                <div class="carte-profil">
+                    <div class="profil-chiffre">2026</div>
+                    <div class="profil-texte">Année de progression et de consolidation</div>
+                </div>
+                <div class="carte-profil">
+                    <div class="profil-chiffre">5+</div>
+                    <div class="profil-texte">Projets d'apprentissage réalisés</div>
+                </div>
+                <div class="carte-profil">
+                    <div class="profil-chiffre">100%</div>
+                    <div class="profil-texte">Motivation pour apprendre et évoluer</div>
+                </div>
+                <div class="carte-profil">
+                    <div class="profil-chiffre">UI</div>
+                    <div class="profil-texte">Intérêt pour le web et le design visuel</div>
+                </div>
+            </div>
+
+         </section>
+         <!-- contact -->
+          <section id="contact">
+            <div class="contact-boite">
+                <h2>Contact</h2>
+                <p>Je suis ouvert au échanges, aux opportunités d'apprentissage et aux projets académiques ou personnels.
+                N'hésitez pas à me contacter pour discuter, collaborer ou simplement découvrir mon univers. </p>
+                <div class="contact-boutons">
+                    <a href="mailto:gueyemamadoulamine427@gmail.com" class="btn-blanc">Envoyer</a>
+                    <a href="" class="btn-contour-blanc">Télécharger mon cv</a>
+                </div>
+            </div>
+
+          </section>
+          <!-- footer -->
+           <footer>
+            © 2026 Mamadou Lamine Gueye — Portfolio étudiant / personnel
+           </footer>
+    
+</body>
+</html>
